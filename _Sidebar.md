@@ -1,5 +1,7 @@
 **Suggest Bridge**
 
+- [Сайт](https://noki4angel37.github.io/suggest-bridge/)
+- [Discord](https://discord.gg/F3fBdeTx94)
 - [[Home]]
 - [[Быстрый-старт]]
 - [[Архитектура]]

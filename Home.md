@@ -5,6 +5,8 @@ Self-hosted бот **предложки** для Telegram-канала и Discor
 | | |
 |---|---|
 | Репозиторий | [github.com/noki4angel37/suggest-bridge](https://github.com/noki4angel37/suggest-bridge) |
+| Сайт (подписчики) | [noki4angel37.github.io/suggest-bridge](https://noki4angel37.github.io/suggest-bridge/) |
+| Discord | [discord.gg/F3fBdeTx94](https://discord.gg/F3fBdeTx94) |
 | Лицензия | MIT |
 | Python | 3.11+ |
 | Стек | aiogram 3, discord.py, SQLite (WAL) |
@@ -46,8 +48,10 @@ Self-hosted бот **предложки** для Telegram-канала и Discor
 
 | Документ | Назначение |
 |----------|------------|
+| [Сайт](https://noki4angel37.github.io/suggest-bridge/) | Подписчики: как отправить заявку, FAQ |
 | [README.md](https://github.com/noki4angel37/suggest-bridge/blob/main/README.md) | Обзор |
 | [SETUP.md](https://github.com/noki4angel37/suggest-bridge/blob/main/SETUP.md) | Установка (кратко) |
 | [SECURITY.md](https://github.com/noki4angel37/suggest-bridge/blob/main/SECURITY.md) | Уязвимости |
 | [.env.example](https://github.com/noki4angel37/suggest-bridge/blob/main/.env.example) | Шаблон конфигурации |
 | [Issues](https://github.com/noki4angel37/suggest-bridge/issues) | Баги и идеи |
+| [Discord](https://discord.gg/F3fBdeTx94) | Сообщество и поддержка |
