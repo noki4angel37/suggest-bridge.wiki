@@ -4,7 +4,7 @@
 
 Сравнение **публичного** Suggest Bridge с типичными ботами предложки. Это **не** бэклог на реализацию — карта пробелов для продукта и Roadmap.
 
-Уже есть у Suggest Bridge: очередь модерации, approve/reject/reply/schedule, dual-publish TG↔Discord, анонимность автора, зеркало ленты, antiflood/blacklist, Multi-PC /host, /setup_suggest, pass rooms / decorate (по релизу), JSONL operator audit (data/events.jsonl).
+Уже есть у Suggest Bridge: очередь модерации, approve/reject/reply/schedule, dual-publish TG↔Discord, анонимность автора, зеркало ленты, antiflood/blacklist, Multi-PC /host, /setup_suggest, pass rooms / decorate (по релизу), JSONL operator audit с полным снимком входящих сообщений (`data/events.jsonl`).
 
 ## Discord-предложки
 
