@@ -30,7 +30,7 @@ Two ways — depends on your server setup:
 
 1. Find the channel for suggestions (often named like `#посты-предложения`).
 2. Post your message with text and attachments if needed.
-3. The channel message is hidden and queued **immediately as anonymous** (no DM draft, no name choice). For a named suggestion use /suggest.
+3. The channel message may be hidden immediately — the bot sends a **draft in your DMs** for confirmation.
 
 ## Anonymity
 
