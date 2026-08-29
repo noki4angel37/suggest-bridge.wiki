@@ -16,6 +16,7 @@
 | Проходка | `/prohodka` (`/проходка`) + `/setup_pass` (`/настроить_проходку`) — в ветке `main` |
 | Качество | CI с тестами, README RU/EN, SECURITY policy |
 | Модули | Plugin API (`SB_MODULES`), пример `examples/sample_module` |
+| Модерация (расширение) | Per-guild `/filter`, auto-reject/flag, страйки, `/warn`, `/case`, server `/automod`, report/unpublish |
 
 ## В работе
 
