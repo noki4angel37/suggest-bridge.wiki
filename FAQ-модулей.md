@@ -5,7 +5,7 @@
 ## С чего начать?
 
 1. Скопируйте шаблон: `examples/local_module_template/hello_module.py` **вне** репозитория или запустите `scripts/modules/scaffold-local-module.ps1` / `.sh`.
-2. Пропишите путь в `.env` → `python -m bot.core.module_loader` → перезапуск → `curl http://127.0.0.1:8080/healthz`.
+2. Пропишите `SB_MODULES_DIR` (предпочтительно) или `SB_MODULES` в `.env` → `python -m bot.core.module_loader` → перезапуск → `curl http://127.0.0.1:8080/healthz`.
 3. Подробный гайд: [[Добавить-модуль]].
 
 ## Куда класть файл модуля?
@@ -19,10 +19,10 @@
 
 ## Как указать несколько модулей?
 
-Через запятую или с новой строки в `.env`:
+Через запятую **в одной строке** `.env` (перевод строки без `SB_MODULES=` dotenv отбросит):
 
 ```env
-SB_MODULES=/opt/modules/a.py:ModuleA,/opt/modules/b.py:ModuleB
+SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 ```
 
 Дубликаты записей игнорируются.
@@ -42,13 +42,13 @@ SB_MODULES=/opt/modules/a.py:ModuleA,/opt/modules/b.py:ModuleB
 
 1. `curl -s http://127.0.0.1:8080/healthz` → `"checks":{"modules":false}` — смотрите логи при старте (`Failed to load SB_MODULES` или `Module … hook … failed`).
 2. **`module_loader` прошёл, healthz — false:** validate проверяет только import/class; hooks выполняются при **запуске бота** — ошибка в `setup` / `setup_discord` / `setup_telegram`.
-3. **`checks.modules: true`, но команды нет:** `SB_MODULES` пустой или закомментирован — healthz ok для «0 модулей».
+3. **`checks.modules: true`, но своей команды нет:** проверьте, что файл в `SB_MODULES_DIR` или строка `SB_MODULES` не закомментирована. Пустой allowlist при дефолте всё равно грузит bundled `tg-ds` — это не ваш модуль. Выключить bundled: `SB_BUNDLED_TG_DS=0`.
 4. Включите `SB_MODULES_STRICT=1` на время отладки **spec** — процесс не поднимется с битой записью в allowlist (не ловит hook failures).
 
 ## Discord: команда не появилась / дубли
 
 - Регистрируйте slash в `setup_discord` — sync делает ядро.
-- `setup_discord` вызывается **один раз** за процесс; при reconnect Discord хук не повторяется — не добавляйте команды повторно вручную.
+- `setup_discord` вызывается **на каждый новый Discord-клиент** (reconnect). Регистрируйте команды идемпотентно (`get_cog` / проверка tree).
 - После смены `.env` нужен **полный перезапуск** процесса, не только reconnect Discord.
 
 ## Telegram: команда не отвечает

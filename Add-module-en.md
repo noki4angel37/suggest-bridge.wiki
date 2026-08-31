@@ -20,19 +20,17 @@ Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-b
 
    Or copy manually from `examples/local_module_template/hello_module.py`.
 
-2. **`.env`** — point at your file (not at upstream GitHub):
+2. **`.env`** — prefer a folder (ClassName optional when the file has one subclass):
 
    ```env
-   SB_MODULES=/home/you/suggest-bridge-modules/hello_module.py:HelloModule
+   SB_MODULES_DIR=/home/you/suggest-bridge-modules
    ```
 
-   Multiple modules (comma-separated):
+   Allowlist still works: `SB_MODULES=/home/you/suggest-bridge-modules/hello_module.py`
 
-   ```env
-   SB_MODULES=/opt/modules/a.py:ModuleA,/opt/modules/b.py:ModuleB
-   ```
+   Multiple allowlist entries: one `.env` line, comma-separated.
 
-3. **Validate** (no full bot, from repo root):
+3. **Validate** (same modules the bot loads, including bundled `tg-ds` unless `SB_BUNDLED_TG_DS=0`):
 
    ```bash
    python -m bot.core.module_loader
@@ -48,7 +46,7 @@ Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-b
    curl -s http://127.0.0.1:8080/healthz
    ```
 
-   JSON field `checks.modules` must be `true` when your module is listed in `SB_MODULES`. Empty `SB_MODULES` also yields `true` — verify the spec is not commented out. For debugging load errors, set `SB_MODULES_STRICT=1` (aborts boot on bad **spec**, not on hook failures).
+   JSON field `checks.modules` must be `true` when listed specs loaded. Empty allowlist still loads bundled `tg-ds` unless `SB_BUNDLED_TG_DS=0`. For debugging load errors, set `SB_MODULES_STRICT=1` (aborts boot on bad **spec**, not on hook failures).
 
 ## Recommended layout
 
@@ -66,12 +64,12 @@ Inherit `BaseBridgeModule` from `bot.core.modules`:
 |------|------|
 | `setup` | Once per process — subscribe to `ctx.bus`, open connections |
 | `setup_telegram` | Register aiogram `Router` on `ctx.dp` |
-| `setup_discord` | `bot.tree.add_command` or Cogs — runs **once** per process |
+| `setup_discord` | `bot.tree.add_command` or Cogs — runs again for a **new** Discord client |
 | `teardown` | Shutdown (**LIFO**) — unsubscribe from `ctx.bus` |
 
 `ModuleContext`: `config`, `db`, `bus`, `services`, `logger`, `telegram_bot`, `dp`, `discord_bot`, `discord_ctx`.
 
-Bundled features (suggest, bridge, moderation, …) **cannot** be disabled via env yet — your module **adds** to the running process.
+Bundled **feed mirror** (`tg-ds`) loads by default; set `SB_BUNDLED_TG_DS=0` to skip it. Suggest and moderation stay in core and are not SB_MODULES switches. Your module **adds** to the running process.
 
 ## Package import (optional)
 

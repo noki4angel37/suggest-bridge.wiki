@@ -5,7 +5,7 @@ Answers for authors of **local** extensions via `SB_MODULES`. Russian: [[FAQ-м�
 ## Where do I start?
 
 1. Copy the template outside the repo or run `scripts/modules/scaffold-local-module.ps1` / `.sh`.
-2. Set `SB_MODULES` in `.env` → `python -m bot.core.module_loader` → restart → `curl http://127.0.0.1:8080/healthz`.
+2. Set `SB_MODULES_DIR` (preferred) or `SB_MODULES` in `.env` → `python -m bot.core.module_loader` → restart → `curl http://127.0.0.1:8080/healthz`.
 3. Full guide: [[Add-module-en]] · [[Модули]].
 
 ## Where should the file live?
@@ -42,13 +42,13 @@ The error prints `repo root` and `cwd`. Check:
 
 1. `curl -s http://127.0.0.1:8080/healthz` → `"checks":{"modules":false}` — check startup logs for `Failed to load SB_MODULES` or `Module … hook … failed`.
 2. **`module_loader` OK, healthz false:** validate checks import/class only; hooks run when the **bot starts** — errors in `setup` / `setup_discord` / `setup_telegram`.
-3. **`checks.modules: true` but no commands:** empty or commented `SB_MODULES` — healthz is ok for «0 modules».
+3. **`checks.modules: true` but no commands:** empty allowlist still loads bundled `tg-ds` unless `SB_BUNDLED_TG_DS=0`. Check your file is in `SB_MODULES_DIR` / `SB_MODULES`.
 4. Set `SB_MODULES_STRICT=1` while debugging **spec** load — aborts boot on bad allowlist entry (not hook failures).
 
 ## Discord: slash missing or duplicated
 
 - Register slash commands in `setup_discord` — the core runs sync.
-- `setup_discord` runs **once** per process; do not re-add commands on reconnect.
+- `setup_discord` runs again for a **new** Discord client (reconnect). Make command/cog registration idempotent.
 - After `.env` changes, **restart the whole process**, not only Discord reconnect.
 
 ## Telegram: command silent
