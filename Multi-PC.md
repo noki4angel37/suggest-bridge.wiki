@@ -13,8 +13,9 @@ Admin PC A (agent)  ←Syncthing→  HOST_SYNC_DIR  ←Syncthing→  Admin PC B 
                               (один держит lease + getUpdates)
 ```
 
-Файлы sync: `registry/`, `commands/`, `acks/`, `state.json` (подписи HMAC где применимо). Окно replay ~300 с.
+Файлы sync: `registry/`, `commands/`, `acks/`, `state.json` (все с HMAC+`ts`+`nonce`; command/ack ещё с `host_id` в теле). Окно replay ~300 с. Nonce кэш локальный (`data/host_sync_nonces.json`), не в Syncthing.
 
+Протухший JSON (`stale payload`, age ≫ 300 с) **отклоняется и удаляется** — это leftover на диске, не повод крутить `HOST_SYNC_SECRET`. Рассинхрон часов на минуты тоже даёт stale; сутки+ почти всегда забытый файл.
 ## Установка агента
 
 1. Zip из [Releases](https://github.com/noki4angel37/suggest-bridge/releases), `/download` (TG) или `/download_bot` (Discord).
