@@ -1,8 +1,8 @@
 # Suggest Bridge (English)
 
-**Suggest Bridge** is an open-source Telegram ↔ Discord **core**. You add features on your machine via `SB_MODULES`; they are not merged into this repository. Bundled examples: suggest, bridge, moderation, and others.
+**Suggest Bridge** is an open-source Telegram ↔ Discord **core**. You add features on your machine via `SB_MODULES`; they are not merged into this repository. The repo ships the suggest/moderation kernel plus the bundled `tg-ds` feed-mirror module.
 
-Add your own features: [[Add-module-en]] · [[Module-FAQ-en]] · [[Модули]] · [[Добавить-модуль]].
+Add your own features: [[Add-module-en]] · [[Module-FAQ-en]] · [[Module-catalog-en]] · [[Модули]] · [[Добавить-модуль]].
 
 Members do not need tokens, servers, or setup — just DM the bot or use a command on Discord (see the **suggest** example below).
 
@@ -23,19 +23,20 @@ The core is what this repository ships. Your features stay on your machine: a pa
 | Page | Purpose |
 |------|---------|
 | [[Модули]] | How modules and `SB_MODULES` work |
+| [[Каталог-модулей]] / [[Module-catalog-en]] | Vanilla kernel vs modules to create later |
 | [[Добавить-модуль]] | Write and load a module locally (RU) |
 | [[Add-module-en]] | English author guide |
 | [[Module-FAQ-en]] | Module troubleshooting (English) |
 | [[FAQ-модулей]] | Troubleshooting (Russian) |
 
-## Bundled examples
+## Bundled vs kernel
 
-| Module | Purpose |
-|--------|---------|
-| [[Модерация]] / suggest | Submissions → queue → publish |
-| [[Зеркало-ленты]] | TG↔DS bridge, dual-publish |
-| [[Проходка]] | Temporary roles via moderation |
-| Custom | local: [[Модули]], [[Добавить-модуль]] — `SB_MODULES` |
+| Piece | Purpose |
+|-------|---------|
+| [[Модерация]] / suggest | Submissions → queue → publish (**kernel**) |
+| [[Зеркало-ленты]] | TG↔DS **feed** mirror — bundled module `tg-ds`; dual-publish of submissions is kernel |
+| [[Проходка]] | Temporary roles via moderation (**kernel**) |
+| Custom | local: [[Модули]], [[Add-module-en]] — `SB_MODULES` |
 
 ## How the suggest module works (example)
 

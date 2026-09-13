@@ -15,7 +15,7 @@
 | Админ | `.env`, Docker, systemd, Windows-агент, `/setup_suggest`, Multi-PC `/host` |
 | Проходка | `/prohodka` (`/проходка`) + `/setup_pass` (`/настроить_проходку`) — в ветке `main` |
 | Качество | CI с тестами, README RU/EN, SECURITY policy |
-| Модули | Plugin API (`SB_MODULES`), wiki [[Модули]] / [[Добавить-модуль]], пример `examples/sample_module` |
+| Модули | Plugin API (`SB_MODULES`), `ctx.attach_*`, scaffold `python -m bot.core.module_scaffold`, wiki [[Модули]] / [[Каталог-модулей]], пример `examples/sample_module` |
 | Модерация (расширение) | Per-guild `/filter`, auto-reject/flag, страйки, `/warn`, `/case`, server `/automod`, report/unpublish |
 
 ## В работе

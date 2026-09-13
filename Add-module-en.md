@@ -10,15 +10,19 @@ Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-b
 
 1. **Scaffold** (from repo root) or copy `examples/local_module_template/hello_module.py` outside this repo.
 
+   ```bash
+   python -m bot.core.module_scaffold --name hello --out-dir ~/suggest-bridge-modules
+   ```
+
    ```powershell
-   .\scripts\modules\scaffold-local-module.ps1 -OutDir C:\path\to\modules
+   .\scripts\modules\scaffold-local-module.ps1 -Name hello -OutDir C:\path\to\modules
    ```
 
    ```bash
    bash scripts/modules/scaffold-local-module.sh ~/suggest-bridge-modules
    ```
 
-   Or copy manually from `examples/local_module_template/hello_module.py`.
+   Existing files are not overwritten unless you pass `--force`. The template registers Telegram + Discord commands idempotently (`ctx.attach_*`).
 
 2. **`.env`** — prefer a folder (ClassName optional when the file has one subclass):
 
@@ -36,7 +40,7 @@ Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-b
    python -m bot.core.module_loader
    ```
 
-   Checks import path and class only — **not** TG/DS hooks. Fix errors before restart.
+   Checks import path and class only — **not** TG/DS hooks. Prints each module `name`, version, and which hooks are implemented. Fix errors before restart.
 
 4. **Restart** the bot process (`python -m bot.main`, Docker `compose restart`, or your systemd unit).
 
@@ -69,7 +73,15 @@ Inherit `BaseBridgeModule` from `bot.core.modules`:
 
 `ModuleContext`: `config`, `db`, `bus`, `services`, `logger`, `telegram_bot`, `dp`, `discord_bot`, `discord_ctx`.
 
+Idempotent helpers (use these — `setup_discord` runs again on a new Discord client):
+
+- `ctx.attach_telegram_router(router)`
+- `ctx.attach_discord_command(command)`
+- `await ctx.attach_discord_cog(cog)`
+
 Bundled **feed mirror** (`tg-ds`) loads by default; set `SB_BUNDLED_TG_DS=0` to skip it. Suggest and moderation stay in core and are not SB_MODULES switches. Your module **adds** to the running process.
+
+What belongs in kernel vs a future local module: [[Module-catalog-en]] · [[Каталог-модулей]].
 
 ## Package import (optional)
 
@@ -89,4 +101,5 @@ Community-specific modules belong on **your** disk or **your** repo. PRs to sugg
 
 - [[FAQ-модулей]] — path errors, healthz, Discord slash duplicates
 - `examples/sample_module/` — full TG+DS+EventBus example
+- [[Каталог-модулей]] · [[Module-catalog-en]] — vanilla kernel vs modules to create later
 - [[Архитектура]] — process and loader wiring

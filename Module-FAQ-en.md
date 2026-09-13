@@ -4,7 +4,7 @@ Answers for authors of **local** extensions via `SB_MODULES`. Russian: [[FAQ-м�
 
 ## Where do I start?
 
-1. Copy the template outside the repo or run `scripts/modules/scaffold-local-module.ps1` / `.sh`.
+1. Copy the template outside the repo or run `python -m bot.core.module_scaffold --name hello` (`scripts/modules/scaffold-local-module.ps1` / `.sh`).
 2. Set `SB_MODULES_DIR` (preferred) or `SB_MODULES` in `.env` → `python -m bot.core.module_loader` → restart → `curl http://127.0.0.1:8080/healthz`.
 3. Full guide: [[Add-module-en]] · [[Модули]].
 
@@ -48,7 +48,7 @@ The error prints `repo root` and `cwd`. Check:
 ## Discord: slash missing or duplicated
 
 - Register slash commands in `setup_discord` — the core runs sync.
-- `setup_discord` runs again for a **new** Discord client (reconnect). Make command/cog registration idempotent.
+- `setup_discord` runs again for a **new** Discord client (reconnect). Use `ctx.attach_discord_command` / `await ctx.attach_discord_cog`.
 - After `.env` changes, **restart the whole process**, not only Discord reconnect.
 
 ## Telegram: command silent
@@ -67,6 +67,6 @@ The error prints `repo root` and `cwd`. Check:
 
 ## See also
 
-- [[Add-module-en]] · [[Модули]] · [[Добавить-модуль]]
+- [[Add-module-en]] · [[Модули]] · [[Добавить-модуль]] · [[Module-catalog-en]]
 - `examples/sample_module/` — full TG+DS+EventBus sample
 - [[Устранение-неисправностей]] — operator runbooks (`healthz`, process)

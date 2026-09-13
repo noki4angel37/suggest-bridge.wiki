@@ -7,6 +7,7 @@
 **Ядро**
 
 - [[Модули]]
+- [[Каталог-модулей]]
 - [[Добавить-модуль]]
 - [[FAQ-модулей]]
 - [[Разработка]]
@@ -16,6 +17,7 @@
 - [[Home-en]]
 - [[Add-module-en]]
 - [[Module-FAQ-en]]
+- [[Module-catalog-en]]
 - [[How-to-submit-en]]
 - [[Member-FAQ-en]]
 

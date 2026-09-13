@@ -4,7 +4,7 @@
 
 ## С чего начать?
 
-1. Скопируйте шаблон: `examples/local_module_template/hello_module.py` **вне** репозитория или запустите `scripts/modules/scaffold-local-module.ps1` / `.sh`.
+1. Скопируйте шаблон: `examples/local_module_template/hello_module.py` **вне** репозитория или запустите `python -m bot.core.module_scaffold --name hello` (обёртки: `scripts/modules/scaffold-local-module.ps1` / `.sh`).
 2. Пропишите `SB_MODULES_DIR` (предпочтительно) или `SB_MODULES` в `.env` → `python -m bot.core.module_loader` → перезапуск → `curl http://127.0.0.1:8080/healthz`.
 3. Подробный гайд: [[Добавить-модуль]].
 
@@ -48,7 +48,7 @@ SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 ## Discord: команда не появилась / дубли
 
 - Регистрируйте slash в `setup_discord` — sync делает ядро.
-- `setup_discord` вызывается **на каждый новый Discord-клиент** (reconnect). Регистрируйте команды идемпотентно (`get_cog` / проверка tree).
+- `setup_discord` вызывается **на каждый новый Discord-клиент** (reconnect). Используйте `ctx.attach_discord_command` / `await ctx.attach_discord_cog` (идемпотентно).
 - После смены `.env` нужен **полный перезапуск** процесса, не только reconnect Discord.
 
 ## Telegram: команда не отвечает
@@ -68,6 +68,7 @@ SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 ## См. также
 
 - [[Модули]] — API и правила allowlist
+- [[Каталог-модулей]] — ванильное ядро и очередь локальных модулей
 - [[Добавить-модуль]] — пошаговый гайд
 - [[Add-module-en]] — English author guide
 - [[Module-FAQ-en]] — English troubleshooting
