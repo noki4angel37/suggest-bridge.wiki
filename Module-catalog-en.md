@@ -56,7 +56,7 @@ The new modules below (`welcome`, `tickets`, …) are **separate** files, not an
 
 Do not put these in `bot/modules/` or open a “for our server” PR. Scaffold: `python -m bot.core.module_scaffold --name <slug>`.
 
-**Not implemented yet.** Priority is communities that already run suggest.
+**Not loaded by default.** Files: `examples/needed_modules/`. Enable: `SB_MODULES_DIR=examples/needed_modules`.
 
 ### First wave
 
