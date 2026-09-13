@@ -6,7 +6,7 @@ Russian: [[Добавить-модуль]] · Overview: [[Модули]] · Trou
 
 ## Quick path (after clone + venv)
 
-Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-bridge), `pip install -r requirements.txt`, `.env` with at least `SB_MODULES` (full tokens needed only to **run** the bot).
+Prerequisites: cloned [suggest-bridge](https://github.com/noki4angel37/suggest-bridge), `pip install -r requirements.txt`, `.env`. Prefer `SB_MODULES_DIR` (tokens needed only to **run** the bot; loader-only check does not need them).
 
 1. **Scaffold** (from repo root) or copy `examples/local_module_template/hello_module.py` outside this repo.
 
@@ -79,9 +79,63 @@ Idempotent helpers (use these — `setup_discord` runs again on a new Discord cl
 - `ctx.attach_discord_command(command)`
 - `await ctx.attach_discord_cog(cog)`
 
-Bundled **feed mirror** (`tg-ds`) loads by default; set `SB_BUNDLED_TG_DS=0` to skip it. Suggest and moderation stay in core and are not SB_MODULES switches. Your module **adds** to the running process.
+### Telegram
+
+```python
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import Message
+
+async def setup_telegram(self, ctx: ModuleContext) -> None:
+    router = Router(name="hello")
+
+    @router.message(Command("hello"))
+    async def hello(message: Message) -> None:
+        await message.answer("Hello from module")
+
+    ctx.attach_telegram_router(router)
+```
+
+### Discord
+
+Register slash commands in `setup_discord` (the core syncs the tree afterwards):
+
+```python
+import discord
+from discord import app_commands
+
+async def setup_discord(self, ctx: ModuleContext) -> None:
+    @app_commands.command(name="hello_module", description="Hello from module")
+    async def hello_module(interaction: discord.Interaction) -> None:
+        await interaction.response.send_message("Hello", ephemeral=True)
+
+    ctx.attach_discord_command(hello_module)
+```
+
+Cog: `await ctx.attach_discord_cog(MyCog(bot))`. `discord_ctx` has `publish`, guild config, and admin checks.
+
+### Data access
+
+- **DB:** `ctx.db` is the same SQLite as suggest. Prefer your own file for extra tables.
+- **Events:** `ctx.bus.subscribe(DomainEventSubclass, handler)` — unsubscribe in `teardown`.
+- **Services:** `ctx.services` — submissions, moderation, admins. Do not bypass SQL if a service exists.
+
+Start from `examples/local_module_template/` (hello). Copy EventBus + teardown patterns from `examples/sample_module/` when you need them.
+
+Bundled **feed mirror** (`tg-ds`) loads by default; set `SB_BUNDLED_TG_DS=0` or `SB_MODULES_DISABLE=tg-ds` to skip it. Suggest and moderation stay in core and are not SB_MODULES switches. Your module **adds** to the running process.
 
 What belongs in kernel vs a future local module: [[Module-catalog-en]] · [[Каталог-модулей]].
+
+## Ready checklist
+
+- [ ] File **outside** the clone (not `bot/modules/`)
+- [ ] Exactly one `BaseBridgeModule`, unique `name`
+- [ ] `SB_MODULES_DIR` or `SB_MODULES` — one comma-separated `.env` line
+- [ ] `python -m bot.core.module_loader` lists your `name` and hooks
+- [ ] Commands/cogs via `ctx.attach_*`
+- [ ] `teardown` unsubscribes from `ctx.bus` if you subscribed
+- [ ] After restart, `/healthz` `checks.modules` is true
+- [ ] Temporary off switch: `SB_MODULES_DISABLE=your_name`
 
 ## Package import (optional)
 

@@ -19,13 +19,17 @@ Use an **absolute** path in `.env`, or a repo-root-relative path only to test `e
 
 ## Multiple modules?
 
-Comma- or newline-separated in `.env`:
+One `.env` line, comma-separated (a bare newline without `SB_MODULES=` is dropped by dotenv):
 
 ```env
-SB_MODULES=/opt/modules/a.py:ModuleA,/opt/modules/b.py:ModuleB
+SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 ```
 
-Duplicate entries are ignored.
+Duplicate entries are ignored. To skip a loaded module by `name` without removing the file:
+
+```env
+SB_MODULES_DISABLE=hello,sample
+```
 
 ## `module_loader` fails: File not found
 
@@ -42,7 +46,7 @@ The error prints `repo root` and `cwd`. Check:
 
 1. `curl -s http://127.0.0.1:8080/healthz` → `"checks":{"modules":false}` — check startup logs for `Failed to load SB_MODULES` or `Module … hook … failed`.
 2. **`module_loader` OK, healthz false:** validate checks import/class only; hooks run when the **bot starts** — errors in `setup` / `setup_discord` / `setup_telegram`.
-3. **`checks.modules: true` but no commands:** empty allowlist still loads bundled `tg-ds` unless `SB_BUNDLED_TG_DS=0`. Check your file is in `SB_MODULES_DIR` / `SB_MODULES`.
+3. **`checks.modules: true` but no commands:** empty allowlist still loads bundled `tg-ds` unless `SB_BUNDLED_TG_DS=0` or `SB_MODULES_DISABLE=tg-ds`. Check your file is in `SB_MODULES_DIR` / `SB_MODULES` and not listed in `SB_MODULES_DISABLE`.
 4. Set `SB_MODULES_STRICT=1` while debugging **spec** load — aborts boot on bad allowlist entry (not hook failures).
 
 ## Discord: slash missing or duplicated

@@ -35,7 +35,22 @@ There is **no casino** in this repository and it will not join vanilla.
 |--------|---------|---------|
 | `tg-ds` | Channel **feed** mirror TG↔Discord (not submission dual-publish) | `SB_BUNDLED_TG_DS=0` |
 
-File: `bot/modules/tg_ds_mirror.py`. Same hooks as a local module.
+File: `bot/modules/tg_ds_mirror.py`. Same hooks as a local module. Alternative disable: `SB_MODULES_DISABLE=tg-ds`.
+
+## Extract from adapters (not new features)
+
+These already live in the composition root. **Do not scaffold from scratch** — extract only on an explicit “extract” command. Until then they stay vanilla (Roadmap: no env kill-switch for bundled product features).
+
+| Order | slug | What to extract | Size | Blocker |
+|-------|------|-----------------|------|---------|
+| 1 | `automod` | Discord server automod cog + `/automod` | M | Hardcoded in `bot_app.setup_hook` |
+| 2 | `pass` | Temporary roles (3 cogs) | M | Channel-name helpers in decorate |
+| 3 | `moderation-tools` | Wave2: cases/warn/SLA/report/filter UI | L | Fat `handlers_settings` / admin slash |
+| 4 | `host-ops` | `/host` UI over lease | L | Sticky panel on ready |
+| 5 | `guild-layout` | `/decorate_server` | M | Suggest channel-name imports |
+| later | `bot-news` / `agent-pack` | `/bot_news`, `/download` | S | Slash inside admin |
+
+The new modules below (`welcome`, `tickets`, …) are **separate** files, not an automod extract.
 
 ## Most-needed local modules (create on command)
 

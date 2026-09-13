@@ -25,7 +25,11 @@
 SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 ```
 
-Дубликаты записей игнорируются.
+Дубликаты записей игнорируются. Временно выключить модуль по `name`, не удаляя файл:
+
+```env
+SB_MODULES_DISABLE=hello,sample
+```
 
 ## `module_loader` падает: File not found
 
@@ -42,7 +46,7 @@ SB_MODULES=/opt/modules/a.py,/opt/modules/b.py
 
 1. `curl -s http://127.0.0.1:8080/healthz` → `"checks":{"modules":false}` — смотрите логи при старте (`Failed to load SB_MODULES` или `Module … hook … failed`).
 2. **`module_loader` прошёл, healthz — false:** validate проверяет только import/class; hooks выполняются при **запуске бота** — ошибка в `setup` / `setup_discord` / `setup_telegram`.
-3. **`checks.modules: true`, но своей команды нет:** проверьте, что файл в `SB_MODULES_DIR` или строка `SB_MODULES` не закомментирована. Пустой allowlist при дефолте всё равно грузит bundled `tg-ds` — это не ваш модуль. Выключить bundled: `SB_BUNDLED_TG_DS=0`.
+3. **`checks.modules: true`, но своей команды нет:** проверьте, что файл в `SB_MODULES_DIR` или строка `SB_MODULES` не закомментирована и имя нет в `SB_MODULES_DISABLE`. Пустой allowlist при дефолте всё равно грузит bundled `tg-ds` — это не ваш модуль. Выключить bundled: `SB_BUNDLED_TG_DS=0` или `SB_MODULES_DISABLE=tg-ds`.
 4. Включите `SB_MODULES_STRICT=1` на время отладки **spec** — процесс не поднимется с битой записью в allowlist (не ловит hook failures).
 
 ## Discord: команда не появилась / дубли
